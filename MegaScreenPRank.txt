@@ -1,8 +1,6 @@
-
-REM =====================================
-REM FLIPPER ZERO - GLITCH MODE
-REM WINDOWS 11
-REM =====================================
+REM A script that opens a powershell window and makes a screenshot, then adds some glitchy lines and sets that as the background
+REM Target: Windows 11
+REM Author: N1LX13
 
 DELAY 1000
 GUI r
