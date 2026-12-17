@@ -1,0 +1,129 @@
+
+REM =====================================
+REM FLIPPER ZERO - GLITCH MODE
+REM WINDOWS 11
+REM =====================================
+
+DELAY 1000
+GUI r
+DELAY 500
+STRING powershell
+ENTER
+DELAY 1800
+
+REM LOAD GRAPHICS LIBRARIES
+
+STRING Add-Type -AssemblyName System.Windows.Forms
+ENTER
+STRING Add-Type -AssemblyName System.Drawing
+ENTER
+
+REM CAPTURE SCREENSHOT
+
+STRING $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+ENTER
+STRING $original = "$env:USERPROFILE\Pictures\GLITCH_ORIGINAL.png"
+ENTER
+STRING $output = "$env:USERPROFILE\Pictures\GLITCH_MODE.png"
+ENTER
+
+STRING $bmp = [Drawing.Bitmap]::new($bounds.Width,$bounds.Height)
+ENTER
+STRING $g = [Drawing.Graphics]::FromImage($bmp)
+ENTER
+STRING $g.CopyFromScreen($bounds.Location,[Drawing.Point]::Empty,$bounds.Size)
+ENTER
+STRING $bmp.Save($original,[Drawing.Imaging.ImageFormat]::Png)
+ENTER
+
+REM GLITCH COLORS
+
+STRING $colors = @([Drawing.Color]::Lime,[Drawing.Color]::Red,[Drawing.Color]::Cyan,[Drawing.Color]::Blue)
+ENTER
+STRING $rand = [Random]::new()
+ENTER
+
+REM RANDOM GLITCH LINES
+
+STRING for($i=0;$i -lt 250;$i++){
+ENTER
+STRING $x=$rand.Next(0,$bmp.Width)
+ENTER
+STRING $y=$rand.Next(0,$bmp.Height)
+ENTER
+STRING $w=$rand.Next(20,[Math]::Max(21,[int]($bmp.Width/2)))
+ENTER
+STRING $h=$rand.Next(1,7)
+ENTER
+STRING $c=$colors[$rand.Next(0,$colors.Length)]
+ENTER
+STRING $brush=[Drawing.SolidBrush]::new($c)
+ENTER
+STRING $g.FillRectangle($brush,$x,$y,[Math]::Min($w,$bmp.Width-$x),$h)
+ENTER
+STRING $brush.Dispose()
+ENTER
+STRING }
+ENTER
+
+REM RANDOM GLITCH SQUARES
+
+STRING for($i=0;$i -lt 350;$i++){
+ENTER
+STRING $x=$rand.Next(0,$bmp.Width)
+ENTER
+STRING $y=$rand.Next(0,$bmp.Height)
+ENTER
+STRING $w=$rand.Next(3,45)
+ENTER
+STRING $h=$rand.Next(3,35)
+ENTER
+STRING $c=$colors[$rand.Next(0,$colors.Length)]
+ENTER
+STRING $brush=[Drawing.SolidBrush]::new([Drawing.Color]::FromArgb($rand.Next(100,230),$c))
+ENTER
+STRING $g.FillRectangle($brush,$x,$y,[Math]::Min($w,$bmp.Width-$x),[Math]::Min($h,$bmp.Height-$y))
+ENTER
+STRING $brush.Dispose()
+ENTER
+STRING }
+ENTER
+
+REM DARK SCANLINES
+
+STRING $pen=[Drawing.Pen]::new([Drawing.Color]::FromArgb(65,0,0,0),1)
+ENTER
+STRING for($y=0;$y -lt $bmp.Height;$y+=4){
+ENTER
+STRING $g.DrawLine($pen,0,$y,$bmp.Width,$y)
+ENTER
+STRING }
+ENTER
+STRING $pen.Dispose()
+ENTER
+
+REM SAVE GLITCHED SCREENSHOT
+
+STRING $g.Dispose()
+ENTER
+STRING $bmp.Save($output,[Drawing.Imaging.ImageFormat]::Png)
+ENTER
+STRING $bmp.Dispose()
+ENTER
+
+REM SET WINDOWS WALLPAPER
+
+STRING Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class Wallpaper { [DllImport("user32.dll",CharSet=CharSet.Auto)] public static extern int SystemParametersInfo(int a,int b,string c,int d); }'
+ENTER
+
+STRING [Wallpaper]::SystemParametersInfo(20,0,$output,3)
+ENTER
+
+REM FINISHED
+
+STRING Write-Host "GLITCH MODE ACTIVATED!" -ForegroundColor Green
+ENTER
+
+REM =====================================
+REM END
+REM =====================================
