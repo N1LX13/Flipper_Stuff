@@ -1,2 +1,5 @@
+REM A short script to close a target's computer
+REM Target: Windows computers
+REM Author: N1LX13
 DELAY 500
 GUI l
